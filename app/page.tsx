@@ -8,17 +8,20 @@ import EnvelopeIcon from "@/components/EnvelopeIcon";
 type Screen = "intro" | "bouquet" | "letter" | "final";
 
 const giftContent = {
-  introTitle: "I made something for you.",
-  bouquetTitle: "A little something just for you.",
-  letterPrompt: "There’s a letter for you",
-  finalTitle: "Made with love, just for you.",
+  introTitle: "May ginawa me hehe",
+  bouquetTitle: "sorry nalate",
+  letterPrompt: "basta try mo nlng",
+  finalTitle: "labyou",
   letter: {
-    greeting: "To my favorite person,",
+    greeting:
+      "Hi mahal alam kong we didn't have a good July but this August will be better.",
     paragraphs: [
-      "These blue lilies may only be digital, but the thought behind them is real.",
-      "I hope they make your day a little brighter and remind you of how special you are to me.",
+      "Sorry kung lagi tayo nagaaway pero pangako kahit ilang away yan mamahalin parin kita.",
+      "Kahit ilang hirap ng buhay ibabato mamahalin at mamahalin parin kita hindi ako magaling mag express ng sobra sobra pero yun nga sorry if nalate tong ginawa ko para sayo.",
+      "Andaming bugs eh hehe sorry po iloveyouuu.",
+      "Anyways yun lang mahal I just wanted to tell you na Happy National Girlfriends Day.",
     ],
-    closing: "Always yours.",
+    closing: "I love youuuuuuuuuuuu",
   },
 };
 
@@ -53,6 +56,21 @@ export default function Home() {
 
   return (
     <main className="gift-page">
+      <style jsx global>{`
+        .letter-card::before,
+        .letter-card::after {
+          display: none !important;
+          content: none !important;
+        }
+
+        .letter-card,
+        .letter-copy {
+          -webkit-user-select: none;
+          user-select: none;
+          caret-color: transparent;
+        }
+      `}</style>
+
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <div className="paper-grain" />
@@ -78,25 +96,43 @@ export default function Home() {
         </div>
       )}
 
-      <section className={`screen ${screen === "intro" ? "screen--active" : ""}`} aria-hidden={screen !== "intro"}>
+      <section
+        className={`screen ${screen === "intro" ? "screen--active" : ""}`}
+        aria-hidden={screen !== "intro"}
+      >
         <div className="intro-content">
-          <span className="mini-lily" aria-hidden="true">✦</span>
+          <span className="mini-lily" aria-hidden="true">
+            ✦
+          </span>
           <h1>{giftContent.introTitle}</h1>
-          <p>A small digital bouquet, especially for you.</p>
-          <button className="primary-button" type="button" onClick={() => setScreen("bouquet")}>
+          <p></p>
+          <button
+            className="primary-button"
+            type="button"
+            onClick={() => setScreen("bouquet")}
+          >
             Open Your Gift
             <span aria-hidden="true">♡</span>
           </button>
         </div>
       </section>
 
-      <section className={`screen ${screen === "bouquet" ? "screen--active" : ""}`} aria-hidden={screen !== "bouquet"}>
+      <section
+        className={`screen ${screen === "bouquet" ? "screen--active" : ""}`}
+        aria-hidden={screen !== "bouquet"}
+      >
         <div className="bouquet-stage">
           <div className="bouquet-wrap">
             <BlueLilyBouquet />
           </div>
           <h2>{giftContent.bouquetTitle}</h2>
-          <button className={`letter-trigger ${isLetterOpening ? "letter-trigger--opening" : ""}`} type="button" onClick={openLetter}>
+          <button
+            className={`letter-trigger ${
+              isLetterOpening ? "letter-trigger--opening" : ""
+            }`}
+            type="button"
+            onClick={openLetter}
+          >
             <span className="envelope-shell">
               <EnvelopeIcon open={isLetterOpening} />
             </span>
@@ -105,12 +141,29 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`screen letter-screen ${screen === "letter" ? "screen--active" : ""}`} aria-hidden={screen !== "letter"}>
-        <article className="letter-card" role="dialog" aria-modal="true" aria-label="Personal letter">
-          <button className="close-button" type="button" aria-label="Close letter" onClick={() => setScreen("final")}>
+      <section
+        className={`screen letter-screen ${
+          screen === "letter" ? "screen--active" : ""
+        }`}
+        aria-hidden={screen !== "letter"}
+      >
+        <article
+          className="letter-card"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Personal letter"
+        >
+          <button
+            className="close-button"
+            type="button"
+            aria-label="Close letter"
+            onClick={() => setScreen("final")}
+          >
             ×
           </button>
-          <div className="letter-mark" aria-hidden="true">❀</div>
+          <div className="letter-mark" aria-hidden="true">
+            ❀
+          </div>
           <div className="letter-copy">
             <p>{giftContent.letter.greeting}</p>
             {giftContent.letter.paragraphs.map((paragraph) => (
@@ -121,14 +174,21 @@ export default function Home() {
         </article>
       </section>
 
-      <section className={`screen ${screen === "final" ? "screen--active" : ""}`} aria-hidden={screen !== "final"}>
+      <section
+        className={`screen ${screen === "final" ? "screen--active" : ""}`}
+        aria-hidden={screen !== "final"}
+      >
         <div className="final-content">
           <div className="final-bouquet">
             <BlueLilyBouquet compact />
           </div>
           <h2>{giftContent.finalTitle}</h2>
           <p>Keep this bouquet whenever you need a little reminder.</p>
-          <button className="secondary-button" type="button" onClick={() => setScreen("letter")}>
+          <button
+            className="secondary-button"
+            type="button"
+            onClick={() => setScreen("letter")}
+          >
             Read the letter again
           </button>
         </div>
