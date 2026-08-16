@@ -8,20 +8,16 @@ import EnvelopeIcon from "@/components/EnvelopeIcon";
 type Screen = "intro" | "bouquet" | "letter" | "final";
 
 const giftContent = {
-  introTitle: "May ginawa me hehe",
-  bouquetTitle: "sorry nalate",
-  letterPrompt: "basta try mo nlng",
-  finalTitle: "labyou",
+  introTitle: "Hi",
+  bouquetTitle: "Hi",
+  letterPrompt: "b",
+  finalTitle: "hi",
   letter: {
     greeting:
-      "Hi mahal alam kong we didn't have a good July but this August will be better.",
+      "Hi",
     paragraphs: [
-      "Sorry kung lagi tayo nagaaway pero pangako kahit ilang away yan mamahalin parin kita.",
-      "Kahit ilang hirap ng buhay ibabato mamahalin at mamahalin parin kita hindi ako magaling mag express ng sobra sobra pero yun nga sorry if nalate tong ginawa ko para sayo.",
-      "Andaming bugs eh hehe sorry po iloveyouuu.",
-      "Anyways yun lang mahal I just wanted to tell you na Happy National Girlfriends Day.",
-    ],
-    closing: "I love youuuuuuuuuuuu",
+      "Hi AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"],
+    closing: "HI",
   },
 };
 
